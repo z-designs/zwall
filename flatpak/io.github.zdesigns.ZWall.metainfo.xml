@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.zdesigns.ZWall</id>
+  <name>ZWall</name>
+  <summary>Clean Wallpaper &amp; Lock Screen Studio for KDE Plasma</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <url type="homepage">https://github.com/z-designs/zwall</url>
+  <description>
+    <p>
+      ZWall brings a clean, unified macOS-style interface for changing both
+      your KDE Plasma desktop wallpaper and lock screen background in one place.
+    </p>
+    <ul>
+      <li>Side-by-side live Desktop and Lock Screen previews with a live lock screen clock overlay</li>
+      <li>One-click Set Desktop, Set Lock Screen, Set Both, and Match Desktop</li>
+      <li>Per-display wallpaper assignment and live fill-mode preview (Fill, Fit, Stretch, Center, Tile)</li>
+      <li>Automatic discovery of Fedora &amp; KDE adaptive wallpapers (including JPEG XL .jxl) plus your own folders</li>
+      <li>Drag and drop any image directly onto the Desktop or Lock Screen preview</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.zdesigns.ZWall.desktop</launchable>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.0" date="2026-12-26" />
+  </releases>
+</component>

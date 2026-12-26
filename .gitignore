@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Flatpak build artifacts
+.flatpak-builder/
+build-flatpak/
+flatpak-repo/
+*.flatpak
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

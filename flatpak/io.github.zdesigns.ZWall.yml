@@ -1,0 +1,47 @@
+app-id: io.github.zdesigns.ZWall
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+base: io.qt.PySide.BaseApp
+base-version: '6.11'
+command: zwall
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Talk to KDE PlasmaShell directly to apply desktop wallpapers
+  - --talk-name=org.kde.plasmashell
+  - --talk-name=org.freedesktop.ScreenSaver
+  # Optional host bridge fallback for plasma-apply-wallpaperimage / loginctl
+  - --talk-name=org.freedesktop.Flatpak
+  # Read desktop wallpaper state & write lock screen wallpaper config
+  - --filesystem=xdg-config/plasma-org.kde.plasma.desktop-appletsrc:ro
+  - --filesystem=xdg-config/kscreenlockerrc:rw
+  - --filesystem=xdg-config/zwall:create
+  # Browse user pictures & Fedora/KDE system wallpapers (/run/host/usr/share/wallpapers)
+  - --filesystem=xdg-pictures:ro
+  - --filesystem=~/.local/share/wallpapers:ro
+  - --filesystem=host-os:ro
+
+modules:
+  - name: zwall
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/zwall /app/bin /app/share/applications /app/share/icons/hicolor/scalable/apps /app/share/metainfo
+      - cp -r zwall /app/lib/zwall/zwall
+      - cp -r assets /app/lib/zwall/assets
+      - |
+        cat > /app/bin/zwall <<'EOF'
+        #!/bin/sh
+        export PYTHONPATH=/app/lib/zwall${PYTHONPATH:+:$PYTHONPATH}
+        exec python3 -m zwall "$@"
+        EOF
+      - chmod +x /app/bin/zwall
+      - install -Dm644 assets/io.github.zdesigns.ZWall.desktop /app/share/applications/io.github.zdesigns.ZWall.desktop
+      - install -Dm644 assets/io.github.zdesigns.ZWall.svg /app/share/icons/hicolor/scalable/apps/io.github.zdesigns.ZWall.svg
+      - install -Dm644 flatpak/io.github.zdesigns.ZWall.metainfo.xml /app/share/metainfo/io.github.zdesigns.ZWall.metainfo.xml
+    sources:
+      - type: dir
+        path: ..

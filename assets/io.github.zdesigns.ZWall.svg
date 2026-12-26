@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E6BFF"/>
+      <stop offset="52%" stop-color="#4A90FF"/>
+      <stop offset="100%" stop-color="#8BC6FF"/>
+    </linearGradient>
+    <linearGradient id="ridgeBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2952A3" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#183066" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142347"/>
+      <stop offset="100%" stop-color="#0B1328"/>
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="8" y="8" width="112" height="112" rx="26" ry="26"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect x="8" y="8" width="112" height="112" fill="url(#sky)"/>
+    <!-- Soft sun glow -->
+    <circle cx="90" cy="40" r="16" fill="#FFFFFF" fill-opacity="0.92"/>
+    <circle cx="90" cy="40" r="24" fill="#FFFFFF" fill-opacity="0.22"/>
+    <!-- Layered alpine hills -->
+    <path d="M8 84 Q34 56 62 74 T120 66 L120 120 L8 120 Z" fill="url(#ridgeBack)"/>
+    <path d="M8 96 Q44 74 78 90 T120 82 L120 120 L8 120 Z" fill="url(#ridgeFront)"/>
+    <!-- Minimal frosted lock/dock pill accent -->
+    <rect x="34" y="102" width="60" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.34"/>
+  </g>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="25.25" ry="25.25"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ZWall
+GenericName=Wallpaper & Lock Screen Studio
+Comment=Easily set your KDE Plasma desktop wallpaper and lock screen background
+Exec=zwall
+Icon=io.github.zdesigns.ZWall
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;KDE;
+Keywords=wallpaper;background;lockscreen;lock screen;desktop;kde;plasma;zwall;
+StartupNotify=true
+StartupWMClass=io.github.zdesigns.ZWall
