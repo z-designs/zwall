@@ -77,6 +77,14 @@ The script automatically uses `flatpak-builder` if installed or `org.flatpak.Bui
 python3 -m unittest discover -s tests -v
 ```
 
+## Known Issues
+
+- **Responsive scaling:** Not all UI elements scale smoothly across different window sizes and display scales (tracked in [Issues](https://github.com/z-designs/zwall/issues)).
+
+## AI Disclaimer
+
+This project was created with the assistance of AI coding tools. While tested on Fedora KDE Plasma 6, please review changes and report any bugs via [GitHub Issues](https://github.com/z-designs/zwall/issues).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
